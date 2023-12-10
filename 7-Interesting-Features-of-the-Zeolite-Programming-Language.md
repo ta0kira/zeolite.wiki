@@ -1,5 +1,3 @@
-# 7 Interesting Features of the Zeolite Programming Language
-
 This page discusses a few interesting features of Zeolite that either aren't common or aren't present in other programming languages. There are numerous features in addition to those listed here, but I selected these based on how unique they might be, vs. other Zeolite features that are variations on features from other languages.
 
 This page is current as of Zeolite version `0.24.0`. See the [main project readme](https://github.com/ta0kira/zeolite) for a more complete discussion of Zeolite.
