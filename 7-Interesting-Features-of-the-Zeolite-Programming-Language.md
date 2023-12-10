@@ -90,7 +90,7 @@ Lastly, there are three types of source file:
 
 One of the more difficult things to test in compiled languages is the compiler's handling of _disallowed_ usage of your code.
 
-Although probably not that useful for routine Zeolite development, the `zeolite` CLI has a test-execution mode that supports both "normal" tests and tests that expect either compiler errors or runtime errors.
+The `zeolite` CLI has a test-execution mode that supports both "normal" tests and tests that expect either compiler errors or runtime errors, although the latter aren't necessarily useful for routine Zeolite development.
 
 <pre style='color:#1f1c1b;background-color:#f6f8fa;'>
 <b><span style='color:#bf0303;background:#f7e6e6;'>testcase</span></b> <span style='color:#bf0303;'>&quot;my normal test&quot;</span> {
