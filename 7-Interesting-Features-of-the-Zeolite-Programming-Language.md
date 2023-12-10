@@ -45,7 +45,7 @@ Here are some basic code examples to illustrate the style of the language:
   <span style='color:#898887;'>// Formatted requires defining the &quot;formatted&quot; function, but you don't need to</span>
   <span style='color:#898887;'>// re-declare it here because:</span>
   <span style='color:#898887;'>//</span>
-  <span style='color:#898887;'>// 1. Causes a needless compiler error if you make a copy-and-paste mistake.</span>
+  <span style='color:#898887;'>// 1. Needless compiler errors if you make a copy-and-paste mistake.</span>
   <span style='color:#898887;'>// 2. Skipping re-declaration encourages thinking of interfaces in terms of</span>
   <span style='color:#898887;'>//    their semantics vs. their individual functions.</span>
   <span style='color:#898887;'>// 3. Much less refactoring if you tweak the types used in the interface.</span>
@@ -160,7 +160,7 @@ struct ExtValue_MyExtension : public Value_MyExtension {
 };
 ```
 
-You can then add this to your `.zeolite-module` (build file) to automatically compile in support for your C++-backed category.
+After you implement the C++ logic, you can add the name of the extension `.cpp` to your `.zeolite-module` (build file) to automatically compile in support for your C++-backed category.
 
 ## 3. Type Interfaces
 
