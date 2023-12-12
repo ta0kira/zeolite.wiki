@@ -25,7 +25,9 @@ Zeolite is a statically-typed, general-purpose, compiled language. It uses "cate
 1. A "class" tends to mean a group of objects with common features, i.e., a mathematical equivalence class.
 2. A "category" includes additional structure between the members of the class, i.e., category theory.
 
-Specifically as it relates to generics (e.g., `template`s in C++, generics in Java), most languages don't support converting between instances with different parameters, whereas Zeolite does. I won't go into detail about that in this doc (very broad topic!), but this is why Zeolite doesn't have "classes."
+Specifically as it relates to generics (e.g., `template`s in C++, generics in Java), most languages don't support converting between instances with different parameters, whereas Zeolite does (e.g., `Append<Base>` → `Append<Derived>`), which has a major impact on program design. I won't go into detail about that in this doc (very large topic!), but this is why Zeolite doesn't have "classes."
+
+---
 
 Here are some basic code examples to illustrate the style of the language:
 
