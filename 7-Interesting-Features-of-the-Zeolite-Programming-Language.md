@@ -7,7 +7,7 @@ This page is current as of Zeolite version `0.24.0`. See the [main project readm
 
 GitHub is a great platform for hosting projects, but its support for new programming languages is lacking. In particular, it doesn't support custom syntax highlighting, and it suppresses colors specified in pre-formatted HTML blocks. This means that code examples that might otherwise look nice end up monochrome with at most bold and italics.
 
-Unfortunately, I don't think there's a straightforward way to view this page with the intended highlighting, but the [code examples](https://github.com/ta0kira/zeolite/tree/master/example) have been exported to their own syntax-highlighted HTML pages, and there is also [syntax highlighting for Visual Studio Code](https://github.com/ta0kira/zeolite/releases/tag/vscode-support-0.1.0), which you can use to browse the Zeolite files in a clone of the [main repo](https://github.com/ta0kira/zeolite).
+Unfortunately, I don't think there's a straightforward way to view this page with the intended highlighting, but the [code examples](https://github.com/ta0kira/zeolite/tree/master/example) have been exported to their own syntax-highlighted HTML pages, and there is also [syntax highlighting for Visual Studio Code](https://github.com/ta0kira/zeolite/releases), which you can use to browse the Zeolite files in a clone of the [main repo](https://github.com/ta0kira/zeolite).
 
 </details>
 
