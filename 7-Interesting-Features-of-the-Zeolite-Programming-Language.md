@@ -3,13 +3,11 @@ This page discusses a few interesting features of Zeolite that either aren't com
 This page is current as of Zeolite version `0.24.0`. See the [main project readme](https://github.com/ta0kira/zeolite) for a more complete discussion of Zeolite.
 
 <details>
-  <summary><b>A Note About Code Formatting</b></summary>
+  <summary><b>A Note About Syntax Highlighting</b></summary>
 
 GitHub is a great platform for hosting projects, but its support for new programming languages is lacking. In particular, it doesn't support custom syntax highlighting, and it suppresses colors specified in pre-formatted HTML blocks. This means that code examples that might otherwise look nice end up monochrome with at most bold and italics.
 
-![Screenshot from 2023-12-09 18-27-28](https://github.com/ta0kira/zeolite/assets/2473045/5eea64a3-0e7d-492e-8b89-66a979a1d782)
-
-Unfortunately, I don't think there's a straightforward way to view this page with the intended code formatting; however, the [main project page](https://github.com/ta0kira/zeolite) can be viewed in raw mode with a Chrome extension, and the [code examples](https://github.com/ta0kira/zeolite/tree/master/example) have been exported to their own HTML pages that show the intended formatting.
+Unfortunately, I don't think there's a straightforward way to view this page with the intended highlighting, but the [code examples](https://github.com/ta0kira/zeolite/tree/master/example) have been exported to their own syntax-highlighted HTML pages, and there is also [syntax highlighting for Visual Studio Code](https://github.com/ta0kira/zeolite/releases/tag/vscode-support-0.1.0), which you can use to browse the Zeolite files in a clone of the [main repo](https://github.com/ta0kira/zeolite).
 
 </details>
 
