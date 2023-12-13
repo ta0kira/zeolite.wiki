@@ -287,6 +287,7 @@ For example, if you have an object composed of multiple attributes, you can easi
 <span style='color:#898887;'>// my-composite-object.0rp</span>
 
 <b>concrete</b> <b><span style='color:#0057ae;'>MyCompositeObject</span></b> {
+  <span style='color:#898887;'>// 1. Inherit the TestCompare @value interface.</span>
   <b>refines</b> <span style='color:#0057ae;'>TestCompare</span><span style='color:#c02040;'>&lt;</span><span style='color:#0057ae;'>MyCompositeObject</span><span style='color:#c02040;'>&gt;</span>
 
   <span style='color:#644a9b;'>@type</span> new (<i><span style='color:#0057ae;'>String</span></i> <span style='color:#006e28;'>message:</span>, <i><span style='color:#0057ae;'>Int</span></i> <span style='color:#006e28;'>code:</span>) <b><span style='color:#006e28;'>-&gt;</span></b> (<span style='color:#0057ae;'>MyCompositeObject</span>)
@@ -309,6 +310,7 @@ For example, if you have an object composed of multiple attributes, you can easi
   message () { <b>return</b> message }
   code () { <b>return</b> code }
 
+  <span style='color:#898887;'>// 2. Implement the comparison function.</span>
   testCompare (actual, report) {
     <span style='color:#006e28;'>\</span> <span style='color:#0057ae;'>MultiChecker</span><span style='color:#644a9b;'>.</span>new(report)
         <span style='color:#644a9b;'>.</span>tryCheck(
@@ -333,6 +335,7 @@ For example, if you have an object composed of multiple attributes, you can easi
   <span style='color:#0057ae;'>MyCompositeObject</span> value1 <b><span style='color:#006e28;'>&lt;-</span></b> <span style='color:#0057ae;'>MyCompositeObject</span><span style='color:#644a9b;'>.</span>new(<span style='color:#006e28;'>message:</span> <span style='color:#bf0303;'>&quot;message1&quot;</span>, <span style='color:#006e28;'>code:</span> <span style='color:#b08000;'>123</span>)
   <span style='color:#0057ae;'>MyCompositeObject</span> value2 <b><span style='color:#006e28;'>&lt;-</span></b> <span style='color:#0057ae;'>MyCompositeObject</span><span style='color:#644a9b;'>.</span>new(<span style='color:#006e28;'>message:</span> <span style='color:#bf0303;'>&quot;message2&quot;</span>, <span style='color:#006e28;'>code:</span> <span style='color:#b08000;'>456</span>)
 
+  <span style='color:#898887;'>// 3. Use it in a test.</span>
   <span style='color:#006e28;'>\</span> value1 <b><span style='color:#c02040;'>`</span></b><span style='color:#0057ae;'>Matches</span><span style='color:#644a9b;'>:</span>with<b><span style='color:#c02040;'>`</span></b> <span style='color:#0057ae;'>CheckValue</span><span style='color:#644a9b;'>:</span>using(value2)
 }</pre>
 
@@ -348,3 +351,9 @@ In unittest matching [line 7 column 1 of my-composite-object.0rt]
       code: value equals
         "123" does not equal "456"
 ```
+
+---
+
+## Summary
+
+See [the main GitHub page](https://github.com/ta0kira/zeolite) for more details about the language and how to install it. Thanks for reading!
