@@ -23,65 +23,69 @@ Zeolite is a statically-typed, general-purpose, compiled language. It uses "cate
 1. A "class" tends to mean a group of objects with common features, i.e., a mathematical equivalence class.
 2. A "category" includes additional structure between the members of the class, i.e., category theory.
 
-Specifically as it relates to generics (e.g., `template`s in C++, generics in Java), most languages don't support converting between instances with different parameters, whereas Zeolite does (e.g., `Append<Base>` → `Append<Derived>`), which has a major impact on program design. I won't go into detail about that in this doc (very large topic!), but this is why Zeolite doesn't have "classes."
+Specifically as it relates to generics (e.g., `template`s in C++, generics in Java), most languages don't support converting between instances with different parameters, whereas [Zeolite does](https://github.com/ta0kira/zeolite?tab=readme-ov-file#parameter-variance) (e.g., `Append<Base>` → `Append<Derived>`), which has a major impact on program design. I won't go into detail about that in this doc (very large topic!), but this is why Zeolite doesn't have "classes."
 
 ---
 
-Here are some basic code examples to illustrate the style of the language:
+Here is a basic code example to illustrate the style of the language:
 
 <pre style='color:#1f1c1b;background-color:#f6f8fa;'>
 <span style='color:#898887;'>// Declarations only include publicly-visible features.</span>
-<span style='color:#898887;'>// - #x is a type parameter, similar to parameters in Java and C++.</span>
-<span style='color:#898887;'>// - No constructors or default construction!</span>
-<b>concrete</b> <b><span style='color:#0057ae;'>MyObject</span></b><span style='color:#c02040;'>&lt;</span><i><span style='color:#0057ae;'>#x</span></i><span style='color:#c02040;'>&gt;</span> {
+<span style='color:#898887;'>// No constructors or default construction!</span>
+
+<b>concrete</b> <b><span style='color:#0057ae;'>MyObject</span></b><span style='color:#c02040;'>&lt;</span><i><span style='color:#0057ae;'>#x</span></i><span style='color:#c02040;'>&gt;</span> {  <span style='color:#898887;'>// &lt;- #x is a type parameter</span>
   <b>refines</b> <i><span style='color:#0057ae;'>Formatted</span></i>  <span style='color:#898887;'>// You can only inherit interfaces.</span>
 
   <span style='color:#898887;'>// A type-scoped function, similar to static in C++.</span>
-  <span style='color:#644a9b;'>@type</span> new (<i><span style='color:#0057ae;'>Int</span></i>, <i><span style='color:#0057ae;'>String</span></i>) <b><span style='color:#006e28;'>-&gt;</span></b> (<span style='color:#0057ae;'>MyObject</span><span style='color:#c02040;'>&lt;</span><i><span style='color:#0057ae;'>#x</span></i><span style='color:#c02040;'>&gt;</span>)
+  <span style='color:#898887;'>// This takes the place of a constructor, if you want to create instances.</span>
+  <span style='color:#644a9b;'>@type</span> new (<i><span style='color:#0057ae;'>#x</span></i>, <i><span style='color:#0057ae;'>String</span></i>) <b><span style='color:#006e28;'>-&gt;</span></b> (<span style='color:#0057ae;'>MyObject</span><span style='color:#c02040;'>&lt;</span><i><span style='color:#0057ae;'>#x</span></i><span style='color:#c02040;'>&gt;</span>)
 
   <span style='color:#898887;'>// A value-scoped function, similar to member functions in most languages.</span>
-  <span style='color:#644a9b;'>@value</span> number () <b><span style='color:#006e28;'>-&gt;</span></b> (<i><span style='color:#0057ae;'>Int</span></i>)
+  <span style='color:#644a9b;'>@value</span> value () <b><span style='color:#006e28;'>-&gt;</span></b> (<i><span style='color:#0057ae;'>#x</span></i>)
 
-  <span style='color:#898887;'>// Formatted requires defining the &quot;formatted&quot; function, but you don't need to</span>
-  <span style='color:#898887;'>// re-declare it here because:</span>
+  <span style='color:#898887;'>// Inheriting the Formatted interface requires defining the &quot;formatted&quot;</span>
+  <span style='color:#898887;'>// function, but you don't need to re-declare it here because:</span>
   <span style='color:#898887;'>//</span>
-  <span style='color:#898887;'>// 1. Needless compiler errors if you make a copy-and-paste mistake.</span>
+  <span style='color:#898887;'>// 1. Needless compiler errors if you make a copy-and-paste errors.</span>
   <span style='color:#898887;'>// 2. Skipping re-declaration encourages thinking of interfaces in terms of</span>
   <span style='color:#898887;'>//    their semantics vs. their individual functions.</span>
   <span style='color:#898887;'>// 3. Much less refactoring if you tweak the types used in the interface.</span>
-}
+}</pre>
 
-<span style='color:#898887;'>// Definitions contain members and procedure definitions.</span>
+<pre style='color:#1f1c1b;background-color:#f6f8fa;'>
+<span style='color:#898887;'>// Definitions contain members and procedures.</span>
+<span style='color:#898887;'>// There is no combined declaration+definition syntax, unlike C++, Java, etc.</span>
+
 <b>define</b> <b><span style='color:#0057ae;'>MyObject</span></b> {
   <span style='color:#898887;'>// Member variables.</span>
-  <span style='color:#644a9b;'>@value</span> <i><span style='color:#0057ae;'>Int</span></i> number
+  <span style='color:#898887;'>// There's no direct access to members of other objects; getters are required!</span>
+  <span style='color:#644a9b;'>@value</span> <i><span style='color:#0057ae;'>#x</span></i> value
   <span style='color:#644a9b;'>@value</span> <i><span style='color:#0057ae;'>String</span></i> comment
 
-  new (number, comment) {
+  new (value, comment) {
     <span style='color:#898887;'>// Construct an object by positionally setting its members.</span>
-    <b>return</b> <span style='color:#0057ae;'>MyObject</span><span style='color:#c02040;'>&lt;</span><i><span style='color:#0057ae;'>#x</span></i><span style='color:#c02040;'>&gt;</span>{ number, comment }
+    <b>return</b> <span style='color:#0057ae;'>MyObject</span><span style='color:#c02040;'>&lt;</span><i><span style='color:#0057ae;'>#x</span></i><span style='color:#c02040;'>&gt;</span>{ value, comment }
   }
 
   formatted () {
     <b>return</b> comment
   }
 
-  number () {
-    <b>return</b> number
+  value () {
+    <b>return</b> value
   }
 
   <span style='color:#898887;'>// This is a private function, not visible outside of MyObject.</span>
-  <span style='color:#898887;'>// There's no direct access to members of other objects; getters are required!</span>
   <span style='color:#644a9b;'>@value</span> comment () <b><span style='color:#006e28;'>-&gt;</span></b> (<i><span style='color:#0057ae;'>String</span></i>)
   comment () {
     <b>return</b> comment
   }
 }</pre>
 
-Lastly, there are three types of source file:
+Lastly, there are three types of source files:
 
 1. `.0rx`: Contains declarations and definitions. This is all you need for a small program.
-2. `.0rp`: Contains only declarations. This is needed in order to make code visible to multiple other source files.
+2. `.0rp`: Contains only declarations. This is needed in order to make code visible to other source files.
 3. `.0rt`: Contains multiple `testcase`s each with declarations, definitions, and individual `unittest`s.
 
 </details>
@@ -168,6 +172,7 @@ Many languages allow type-level functions, such as `static` functions in C++ and
 
 <pre style='color:#1f1c1b;background-color:#f6f8fa;'>
 <span style='color:#644a9b;'>@type</span> <b>interface</b> <b><span style='color:#0057ae;'>ParseString</span></b> {
+  <span style='color:#898887;'>// Analogous to a virtual static function in a C++ class, if such a thing existed.</span>
   parse (<i><span style='color:#0057ae;'>String</span></i>) <b><span style='color:#006e28;'>-&gt;</span></b> (<b>#self</b>)
 }</pre>
 
@@ -188,11 +193,18 @@ In this example, `ParseString` requires a type-level function that takes a `Stri
   }
 }</pre>
 
-Also notice that we don't need to specify a type parameter when using `ParseString` because `#self` takes care of inferring the return type. (Note that there are caveats to `#self`, since it's a covariant parameter.)
+Also notice that we don't need to specify a type parameter when using `ParseString` because `#self` takes care of inferring the return type. (Note that there are caveats to `#self`, since it's a [covariant parameter](https://en.wikipedia.org/wiki/Covariance_and_contravariance_(computer_science)).)
 
-To use this function, we can call it directly or we can call it on a type parameter:
+To use this function, we can call it directly or we can call it on a type parameter.
 
 <pre style='color:#1f1c1b;background-color:#f6f8fa;'>
+<span style='color:#898887;'>// Just call it directly.</span>
+<span style='color:#0057ae;'>Message</span> message1 <b><span style='color:#006e28;'>&lt;-</span></b> <span style='color:#0057ae;'>Message</span><span style='color:#644a9b;'>.</span>parse(<span style='color:#bf0303;'>&quot;message1&quot;</span>)
+</pre>
+
+<pre style='color:#1f1c1b;background-color:#f6f8fa;'>
+<span style='color:#898887;'>// Call it via a type parameter.</span>
+
 <b>concrete</b> <b><span style='color:#0057ae;'>MyHelper</span></b> {
   <span style='color:#644a9b;'>@type</span> parse&lt;<i><span style='color:#0057ae;'>#x</span></i>&gt;           <span style='color:#898887;'>// &lt;- #x is a type parameter</span>
     <i><span style='color:#0057ae;'>#x</span></i> <b>defines</b> <span style='color:#0057ae;'>ParseString</span>  <span style='color:#898887;'>// &lt;- #x must meet this requirement</span>
@@ -207,8 +219,9 @@ To use this function, we can call it directly or we can call it on a type parame
 
 <span style='color:#898887;'>// ...</span>
 
-<span style='color:#0057ae;'>Message</span> message1 <b><span style='color:#006e28;'>&lt;-</span></b> <span style='color:#0057ae;'>Message</span><span style='color:#644a9b;'>.</span>parse(<span style='color:#bf0303;'>&quot;message1&quot;</span>)
 <span style='color:#0057ae;'>Message</span> message2 <b><span style='color:#006e28;'>&lt;-</span></b> <span style='color:#0057ae;'>MyHelper</span><span style='color:#644a9b;'>.</span>parse&lt;<span style='color:#0057ae;'>Message</span>&gt;(<span style='color:#bf0303;'>&quot;message2&quot;</span>)</pre>
+
+This is particularly useful for generic factory interfaces and type-level attributes.
 
 ## 4. Type Intersections
 
@@ -233,7 +246,7 @@ In Zeolite you can just use `[A & B]` as a first-class type (almost) anywhere th
 
 In this example, we _could_ just make `values` a `HashedSet<Int>`, but that's more specific than we need, and it also exposes extra functionality that might cause the code to be error-prone.
 
-Zeolite also has type unions (e.g., `[A | B]`) which have fewer applications. (In Zeolite, type intersections are products and type unions are coproducts in the category of implicit type conversions.)
+Zeolite also has type unions (e.g., `[A | B]`) which have fewer applications. (In Zeolite, type intersections are [products](https://en.wikipedia.org/wiki/Product_(category_theory)) and type unions are [coproducts](https://en.wikipedia.org/wiki/Coproduct) in the category of implicit type conversions, which creates a [lattice](https://en.wikipedia.org/wiki/Lattice_(order)).)
 
 ## 5. Named Return Values
 
@@ -255,11 +268,15 @@ Many languages let you return multiple values, but Zeolite takes it a step furth
   }  <span style='color:#898887;'>// &lt;- compiler ensures that y and n are set before implicit return</span>
 }</pre>
 
+The example above sets both return values at the same time, but this is also useful in situations where you want to set them in completely separate parts of an algorithm.
+
+You can also `return _` to "accept" the current assigned values, or `return 0, 0` (etc.) to supersede the assigned values.
+
 ## 6. Temporarily Hiding Variables
 
 One of the most error-prone situations in compiled languages is having multiple variables of the same type visible in the same scope. It's very easy to get them mixed up, and it can create testability issues.
 
-Zeolite allows you to hide or mark as read-only variables within a specific scope of a procedure.
+For this reason, Zeolite allows you to hide or mark as read-only variables within a specific scope of a procedure.
 
 <pre style='color:#1f1c1b;background-color:#f6f8fa;'>
 <b>scoped</b> {
@@ -279,81 +296,92 @@ Note that hiding a variable doesn't hide it from the compiler itself! You can't 
 
 ## 7. Composable Test Matchers
 
-Zeolite prioritizes testing and testability, and as such comes with a testing library (`lib/testing`) with composable object matchers for use in unit tests.
+Zeolite prioritizes testing and testability, and as such comes with a testing library ([`lib/testing`](https://github.com/ta0kira/zeolite/tree/master/lib/testing)) with composable object matchers for use in unit tests.
 
 For example, if you have an object composed of multiple attributes, you can easily implement custom matching for it.
+1. Inherit the `TestCompare` `@value interface`.
 
-<pre style='color:#1f1c1b;background-color:#f6f8fa;'>
-<span style='color:#898887;'>// my-composite-object.0rp</span>
+   <pre style='color:#1f1c1b;background-color:#f6f8fa;'>
+   <span style='color:#898887;'>// my-composite-object.0rp</span>
 
-<b>concrete</b> <b><span style='color:#0057ae;'>MyCompositeObject</span></b> {
-  <span style='color:#898887;'>// 1. Inherit the TestCompare @value interface.</span>
-  <b>refines</b> <span style='color:#0057ae;'>TestCompare</span><span style='color:#c02040;'>&lt;</span><span style='color:#0057ae;'>MyCompositeObject</span><span style='color:#c02040;'>&gt;</span>
+   <b>concrete</b> <b><span style='color:#0057ae;'>MyCompositeObject</span></b> {
+     <span style='color:#898887;'>// *** 1. Inherit the TestCompare @value interface. ***</span>
+     <b>refines</b> <span style='color:#0057ae;'>TestCompare</span><span style='color:#c02040;'>&lt;</span><span style='color:#0057ae;'>MyCompositeObject</span><span style='color:#c02040;'>&gt;</span>
 
-  <span style='color:#644a9b;'>@type</span> new (<i><span style='color:#0057ae;'>String</span></i> <span style='color:#006e28;'>message:</span>, <i><span style='color:#0057ae;'>Int</span></i> <span style='color:#006e28;'>code:</span>) <b><span style='color:#006e28;'>-&gt;</span></b> (<span style='color:#0057ae;'>MyCompositeObject</span>)
+     <span style='color:#644a9b;'>@type</span> new (<i><span style='color:#0057ae;'>String</span></i> <span style='color:#006e28;'>message:</span>, <i><span  style='color:#0057ae;'>Int</span></i> <span style='color:#006e28;'>code:</span>) <b><span style='color:#006e28;'>-&gt;</span></b> (<span style='color:#0057ae;'>MyCompositeObject</span>)
 
-  <span style='color:#644a9b;'>@value</span> message () <b><span style='color:#006e28;'>-&gt;</span></b> (<i><span style='color:#0057ae;'>String</span></i>)
-  <span style='color:#644a9b;'>@value</span> code () <b><span style='color:#006e28;'>-&gt;</span></b> (<i><span style='color:#0057ae;'>Int</span></i>)
-}</pre>
+     <span style='color:#644a9b;'>@value</span> message () <b><span style='color:#006e28;'>-&gt;</span></b> (<i><span style='color:#0057ae;'>String</span></i>)
+     <span style='color:#644a9b;'>@value</span> code () <b><span style='color:#006e28;'>-&gt;</span></b> (<i><span style='color:#0057ae;'>Int</span></i>)
+   }</pre>
+   
+2. Implement the `testCompare` function.
 
-<pre style='color:#1f1c1b;background-color:#f6f8fa;'>
-<span style='color:#898887;'>// my-composite-object.0rx</span>
+   <pre style='color:#1f1c1b;background-color:#f6f8fa;'>
+   <span style='color:#898887;'>// my-composite-object.0rx</span>
 
-<b>define</b> <b><span style='color:#0057ae;'>MyCompositeObject</span></b> {
-  <span style='color:#644a9b;'>@value</span> <i><span style='color:#0057ae;'>String</span></i> message
-  <span style='color:#644a9b;'>@value</span> <i><span style='color:#0057ae;'>Int</span></i> code
+   <b>define</b> <b><span style='color:#0057ae;'>MyCompositeObject</span></b> {
+     <span style='color:#644a9b;'>@value</span> <i><span style='color:#0057ae;'>String</span></i> message
+     <span style='color:#644a9b;'>@value</span> <i><span style='color:#0057ae;'>Int</span></i> code
 
-  new (message, code) {
-    <b>return</b> <b>delegate</b> <b><span style='color:#006e28;'>-&gt;</span></b> <b>#self</b>
-  }
+     new (message, code) {
+       <b>return</b> <b>delegate</b> <b><span style='color:#006e28;'>-&gt;</span></b> <b>#self</b>
+     }
 
-  message () { <b>return</b> message }
-  code () { <b>return</b> code }
+     message () { <b>return</b> message }
+     code () { <b>return</b> code }
 
-  <span style='color:#898887;'>// 2. Implement the comparison function.</span>
-  testCompare (actual, report) {
-    <span style='color:#006e28;'>\</span> <span style='color:#0057ae;'>MultiChecker</span><span style='color:#644a9b;'>.</span>new(report)
-        <span style='color:#644a9b;'>.</span>tryCheck(
-            <span style='color:#006e28;'>title:</span> <span style='color:#bf0303;'>&quot;message&quot;</span>,
-            actual<span style='color:#644a9b;'>.</span>message(),
-            <span style='color:#0057ae;'>CheckValue</span><span style='color:#644a9b;'>:</span>equals(message))
-        <span style='color:#644a9b;'>.</span>tryCheck(
-            <span style='color:#006e28;'>title:</span> <span style='color:#bf0303;'>&quot;code&quot;</span>,
-            actual<span style='color:#644a9b;'>.</span>code(),
-            <span style='color:#0057ae;'>CheckValue</span><span style='color:#644a9b;'>:</span>equals(code))
-  }
-}</pre>
+     <span style='color:#898887;'>// *** 2. Implement the testCompare function. ***</span>
+     testCompare (actual, report) {
+       <span style='color:#006e28;'>\</span> <span style='color:#0057ae;'>MultiChecker</span><span style='color:#644a9b;'>.</span>new(report)
+           <span style='color:#644a9b;'>.</span>tryCheck(
+               <span style='color:#006e28;'>title:</span> <span style='color:#bf0303;'>&quot;message&quot;</span>,
+               actual<span style='color:#644a9b;'>.</span>message(),
+               <span style='color:#0057ae;'>CheckValue</span><span style='color:#644a9b;'>:</span>equals(message))
+           <span style='color:#644a9b;'>.</span>tryCheck(
+               <span style='color:#006e28;'>title:</span> <span style='color:#bf0303;'>&quot;code&quot;</span>,
+               actual<span style='color:#644a9b;'>.</span>code(),
+               <span style='color:#0057ae;'>CheckValue</span><span style='color:#644a9b;'>:</span>equals(code))
+     }
+   }</pre>
+   
+3. Use it in a test.
 
-<pre style='color:#1f1c1b;background-color:#f6f8fa;'>
-<span style='color:#898887;'>// my-composite-object.0rt</span>
+   <pre style='color:#1f1c1b;background-color:#f6f8fa;'>
+   <span style='color:#898887;'>// my-composite-object.0rt</span>
 
-<b><span style='color:#bf0303;background:#f7e6e6;'>testcase</span></b> <span style='color:#bf0303;'>&quot;MyCompositeObject tests&quot;</span> {
-  <span style='color:#04e040;'>success</span> <span style='color:#0057ae;'>TestChecker</span>  <span style='color:#898887;'>// &lt;- TestChecker enables lib/testing support</span>
-}
+   <b><span style='color:#bf0303;background:#f7e6e6;'>testcase</span></b> <span style='color:#bf0303;'>&quot;MyCompositeObject tests&quot;</span> {
+     <span style='color:#04e040;'>success</span> <span style='color:#0057ae;'>TestChecker</span>  <span style='color:#898887;'>// &lt;- TestChecker enables lib/testing support</span>
+   }
 
-<b>unittest</b> <b><span style='color:#0057ae;'>matching</span></b> {
-  <span style='color:#0057ae;'>MyCompositeObject</span> value1 <b><span style='color:#006e28;'>&lt;-</span></b> <span style='color:#0057ae;'>MyCompositeObject</span><span style='color:#644a9b;'>.</span>new(<span style='color:#006e28;'>message:</span> <span style='color:#bf0303;'>&quot;message1&quot;</span>, <span style='color:#006e28;'>code:</span> <span style='color:#b08000;'>123</span>)
-  <span style='color:#0057ae;'>MyCompositeObject</span> value2 <b><span style='color:#006e28;'>&lt;-</span></b> <span style='color:#0057ae;'>MyCompositeObject</span><span style='color:#644a9b;'>.</span>new(<span style='color:#006e28;'>message:</span> <span style='color:#bf0303;'>&quot;message2&quot;</span>, <span style='color:#006e28;'>code:</span> <span style='color:#b08000;'>456</span>)
+   <b>unittest</b> <b><span style='color:#0057ae;'>matching</span></b> {
+     <span style='color:#0057ae;'>MyCompositeObject</span> value1 <b><span style='color:#006e28;'>&lt;-</span></b> <span style='color:#0057ae;'>MyCompositeObject</span><span style='color:#644a9b;'>.</span>new(<span style='color:#006e28;'>message:</span> <span style='color:#bf0303;'>&quot;message1&quot;</span>, <span style='color:#006e28;'>code:</span> <span style='color:#b08000;'>123</span>)
+     <span style='color:#0057ae;'>MyCompositeObject</span> value2 <b><span style='color:#006e28;'>&lt;-</span></b> <span style='color:#0057ae;'>MyCompositeObject</span><span style='color:#644a9b;'>.</span>new(<span style='color:#006e28;'>message:</span> <span style='color:#bf0303;'>&quot;message2&quot;</span>, <span style='color:#006e28;'>code:</span> <span style='color:#b08000;'>456</span>)
 
-  <span style='color:#898887;'>// 3. Use it in a test.</span>
-  <span style='color:#006e28;'>\</span> value1 <b><span style='color:#c02040;'>`</span></b><span style='color:#0057ae;'>Matches</span><span style='color:#644a9b;'>:</span>with<b><span style='color:#c02040;'>`</span></b> <span style='color:#0057ae;'>CheckValue</span><span style='color:#644a9b;'>:</span>using(value2)
-}</pre>
+     <span style='color:#898887;'>// *** 3. Use it in a test. ***</span>
+     <span style='color:#006e28;'>\</span> value1 <b><span style='color:#c02040;'>`</span></b><span style='color:#0057ae;'>Matches</span><span style='color:#644a9b;'>:</span>with<b><span style='color:#c02040;'>`</span></b> <span style='color:#0057ae;'>CheckValue</span><span style='color:#644a9b;'>:</span>using(value2)
+   }</pre>
+   
+4. See the errors.
 
-```text
-In unittest matching [line 7 column 1 of my-composite-object.0rt]
-  TestChecker failures:
-    Check #1: Matches with matches MyCompositeObject
-        From unittest matching at line 11 column 3 of my-composite-object.0rt
-      ---
-      message: value equals
-        "message1" does not equal "message2"
-      ---
-      code: value equals
-        "123" does not equal "456"
-```
+   ```text
+   In unittest matching [line 7 column 1 of my-composite-object.0rt]
+     TestChecker failures:
+       Check #1: Matches with matches MyCompositeObject
+           From unittest matching at line 11 column 3 of my-composite-object.0rt
+         ---
+         message: value equals
+           "message1" does not equal "message2"
+         ---
+         code: value equals
+           "123" does not equal "456"
+   ```
+
+Most importantly, you can now compose matching of `MyCompositeObject` with that of other objects if it's a member of another object, stored in a container, etc.
 
 ---
 
-## Summary
+## Outroduction
 
-See [the main GitHub page](https://github.com/ta0kira/zeolite) for more details about the language and how to install it. Thanks for reading!
+See [the main GitHub page](https://github.com/ta0kira/zeolite) for more details about the language and how to install it. The [standard libraries](https://github.com/ta0kira/zeolite/tree/master/lib) are probably the best code examples at this point.
+
+Thanks for reading!
