@@ -384,4 +384,6 @@ Most importantly, you can now compose matching of `MyCompositeObject` with that 
 
 See [the main GitHub page](https://github.com/ta0kira/zeolite) for more details about the language and how to install it. The [standard libraries](https://github.com/ta0kira/zeolite/tree/master/lib) are probably the best code examples at this point.
 
+Also see the newest code example [`ZeoliteHighlight`](https://github.com/ta0kira/zeolite/tree/master/example/highlighter), which generated a [syntax-highlighted HTML page](https://ta0kira.github.io/zeolite/example/highlighter/) of its own code.
+
 Thanks for reading!
