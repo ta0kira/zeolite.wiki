@@ -1,6 +1,6 @@
 This page discusses a few interesting features of Zeolite that either aren't common or aren't present in other programming languages. There are numerous features in addition to those listed here, but I selected these based on how unique they might be, vs. other Zeolite features that are variations on features from other languages.
 
-This page is current as of Zeolite version `0.24.0`. See the [main project readme](https://github.com/ta0kira/zeolite) for a more complete discussion of Zeolite.
+This page is current as of Zeolite version `0.24.1`. See the [main project readme](https://github.com/ta0kira/zeolite) for a more complete discussion of Zeolite.
 
 <details>
   <summary><b>A Note About Syntax Highlighting</b></summary>
@@ -8,6 +8,8 @@ This page is current as of Zeolite version `0.24.0`. See the [main project readm
 GitHub is a great platform for hosting projects, but its support for new programming languages is lacking. In particular, it doesn't support custom syntax highlighting, and it suppresses colors specified in pre-formatted HTML blocks. This means that code examples that might otherwise look nice end up monochrome with at most bold and italics.
 
 Unfortunately, I don't think there's a straightforward way to view this page with the intended highlighting, but the [code examples](https://github.com/ta0kira/zeolite/tree/master/example) have been exported to their own syntax-highlighted HTML pages, and there is also [syntax highlighting for Visual Studio Code](https://github.com/ta0kira/zeolite/releases), which you can use to browse the Zeolite files in a clone of the [main repo](https://github.com/ta0kira/zeolite).
+
+You can also take a look at the code example that [highlighted itself](https://ta0kira.github.io/zeolite/example/highlighter/).
 
 </details>
 
